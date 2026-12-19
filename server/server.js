@@ -13,6 +13,9 @@ app.use(express.json());
 app.get("/", (req, res) => res.json({ message: "Hashnode API running" }));
 app.use("/api/auth", require("./routes/authRoutes"));
 
+app.use("/api/posts", require("./routes/postRoutes"));
+app.use("/api/tags", require("./routes/tagRoutes"));
+
 app.use(notFound);
 app.use(errorHandler);
 
