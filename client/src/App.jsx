@@ -7,6 +7,11 @@ import TagPage from './pages/TagPage';
 import Tags from './pages/Tags';
 import Login from './pages/Login';
 import Register from './pages/Register';
+import ProtectedRoute from "./components/layout/ProtectedRoute";
+import Dashboard from "./pages/Dashboard";
+import PostEditor from "./pages/PostEditor";
+import Profile from "./pages/Profile";
+import ProfileSettings from "./pages/ProfileSettings";
 
 export default function App() {
   return (
@@ -20,8 +25,43 @@ export default function App() {
           <Route path="/tags" element={<Tags />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
-          {/* Phase 4 adds: /dashboard, /editor/new, /editor/:id, /profile/:id, /settings */}
-          <Route path="*" element={<div className="center-message">Page not found.</div>} />
+          <Route path="/profile/:id" element={<Profile />} />
+          <Route
+            path="/dashboard"
+            element={
+              <ProtectedRoute>
+                <Dashboard />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/editor/new"
+            element={
+              <ProtectedRoute>
+                <PostEditor />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/editor/:id"
+            element={
+              <ProtectedRoute>
+                <PostEditor />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/settings"
+            element={
+              <ProtectedRoute>
+                <ProfileSettings />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="*"
+            element={<div className="center-message">Page not found.</div>}
+          />
         </Routes>
       </main>
       <Footer />

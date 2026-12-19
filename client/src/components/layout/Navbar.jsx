@@ -21,6 +21,7 @@ export default function Navbar() {
           {status === "authenticated" ? (
             <>
               <Link to="/dashboard">Dashboard</Link>
+              <Link to="/settings">Settings</Link>
               <span className="nav-user">{user?.name}</span>
               <button className="btn btn-outline" onClick={handleLogout}>
                 Logout
